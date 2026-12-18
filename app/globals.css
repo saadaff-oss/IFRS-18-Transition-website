@@ -1,0 +1,363 @@
+/*
+  ================================================================
+  COLOURS
+  This block is the ONLY place colours are set on the whole site.
+  Change a value here and save: every page changes with it.
+  Colours are hex codes, for example #14532d is dark green.
+  ================================================================
+*/
+:root {
+  --brand: #14532d;        /* main colour: header, footer, headings, buttons */
+  --brand-hover: #0f3d21;  /* slightly darker main colour, used on hover */
+  --brand-soft: #ecf5ef;   /* very pale main colour, behind cards and boxes */
+  --on-brand: #ffffff;     /* text placed on top of the main colour */
+  --page: #ffffff;         /* page background */
+  --text: #1c1c1c;         /* normal text */
+  --text-soft: #4a5560;    /* smaller, less important text, such as sources */
+  --line: #c7d8cc;         /* borders around cards and boxes */
+  --focus: #d97706;        /* outline when moving around with the keyboard */
+}
+
+/* ---------------- Everything below uses only the names above ---------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+  color: var(--text);
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--brand);
+}
+
+a:hover {
+  color: var(--brand-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+h1,
+h2 {
+  color: var(--brand);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin: 0 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 1.75rem 0 0.4rem;
+}
+
+/* Headings inside the numbered list of changes need no extra space above */
+.changes h2 {
+  margin-top: 0;
+}
+
+/* Keeps the content a readable width on large screens */
+.container {
+  width: 100%;
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ---------------- Header ---------------- */
+
+.header {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.site-name {
+  color: var(--on-brand);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.site-name:hover {
+  color: var(--on-brand);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.nav a {
+  color: var(--on-brand);
+  text-decoration: none;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.4rem;
+}
+
+.nav a:hover {
+  background: var(--brand-hover);
+  color: var(--on-brand);
+}
+
+/* The link of the page you are on */
+.nav a[aria-current="page"] {
+  background: var(--on-brand);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* ---------------- Main area ---------------- */
+
+main {
+  flex: 1;
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.intro {
+  font-size: 1.12rem;
+}
+
+/* Cards: one column on phones, two side by side on wider screens */
+.cards {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  background: var(--brand-soft);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--brand);
+  border-radius: 0.5rem;
+  padding: 1rem 1.1rem;
+}
+
+.card p {
+  margin: 0.35rem 0;
+}
+
+.card-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+}
+
+.card-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+/* Numbered list of changes */
+.changes {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0;
+  counter-reset: change;
+}
+
+.changes > li {
+  counter-increment: change;
+  position: relative;
+  padding: 1rem 0 1rem 3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.changes > li::before {
+  content: counter(change);
+  position: absolute;
+  left: 0;
+  top: 1rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.changes p {
+  margin: 0.3rem 0;
+}
+
+/* Small "Source:" line under a fact */
+.source {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  margin: 0.4rem 0 0;
+}
+
+.source a {
+  color: var(--text-soft);
+}
+
+/* Shaded box for notes and the list of sources */
+.box {
+  background: var(--brand-soft);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.9rem 1.1rem;
+  margin: 1.5rem 0;
+}
+
+.box p,
+.box ul {
+  margin: 0.35rem 0;
+}
+
+/* ---------------- Year-end picker ---------------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 20rem;
+  margin: 1.25rem 0;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+select {
+  font: inherit;
+  padding: 0.6rem 0.7rem;
+  border: 2px solid var(--brand);
+  border-radius: 0.4rem;
+  background: var(--page);
+  color: var(--text);
+}
+
+/* ---------------- Checklist ---------------- */
+
+.count {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--brand);
+  margin: 1rem 0 0.4rem;
+}
+
+.bar {
+  height: 0.75rem;
+  background: var(--brand-soft);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--brand);
+}
+
+.tasks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tasks li {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  margin-bottom: 0.75rem;
+  background: var(--page);
+}
+
+.tasks li.done {
+  background: var(--brand-soft);
+}
+
+.tasks label {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+}
+
+.tasks input[type="checkbox"] {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+  accent-color: var(--brand);
+}
+
+.task-name {
+  display: block;
+  font-weight: 600;
+}
+
+.tasks li.done .task-name {
+  text-decoration: line-through;
+}
+
+.button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--brand);
+  border-radius: 0.4rem;
+  background: var(--page);
+  color: var(--brand);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+/* ---------------- Footer ---------------- */
+
+.footer {
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 0.9rem;
+}
+
+.footer p {
+  margin: 0;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
