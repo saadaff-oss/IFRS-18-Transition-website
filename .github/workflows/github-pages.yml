@@ -1,0 +1,62 @@
+# Publishes the website on GitHub Pages every time you push to the "main" branch.
+# GitHub runs these steps on its own computers; you can watch them in the
+# repository's "Actions" tab. No secrets or passwords are needed.
+
+name: Publish to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Also adds a "Run workflow" button in the Actions tab to publish by hand.
+  workflow_dispatch:
+
+# Lets this workflow publish to GitHub Pages, and nothing else.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# If you push twice quickly, finish one publish before starting the next.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install the packages the site needs
+        run: npm ci
+
+      - name: Check the code
+        run: npm run lint
+
+      - name: Build the site as plain web pages (into the "out" folder)
+        run: npm run build
+        env:
+          GITHUB_PAGES: "true"
+
+      - name: Hand the "out" folder to GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: publish
+        uses: actions/deploy-pages@v4

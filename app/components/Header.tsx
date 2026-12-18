@@ -14,7 +14,9 @@ const links = [
 ];
 
 export default function Header() {
-  const currentPage = usePathname();
+  // The page that is open, without any "/" on the end (GitHub Pages adds one),
+  // so "/checklist/" and "/checklist" both match the Checklist link.
+  const currentPage = usePathname().replace(/(.)\/$/, "$1");
 
   return (
     <header className="header">

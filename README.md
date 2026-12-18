@@ -109,9 +109,29 @@ so the site stays readable.
 | `app/your-dates/` | Your dates page and its month picker |
 | `app/lib/ifrs18Dates.ts` | How the first IFRS 18 year is worked out |
 | `app/checklist/` | Checklist page (the eight tasks are listed in `Checklist.tsx`) |
+| `next.config.ts` | Next.js settings, including the extra ones for GitHub Pages |
+| `.github/workflows/github-pages.yml` | The steps GitHub follows to publish the site on GitHub Pages |
 | `scripts/next.mjs` | Starts Next.js for `npm run dev`, `build` and `start`, switching to the slower compiler if Windows blocks the fast one |
 
-## Publishing on Vercel
+## Publishing on GitHub Pages (free)
+
+The site can be published straight from this GitHub repository. Its address will be
+<https://saadaff-oss.github.io/IFRS-18-Transition-website/>.
+
+1. On GitHub, open the repository and go to **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**. (Nothing else to fill in.)
+3. Commit and push your changes with GitHub Desktop.
+4. Open the repository's **Actions** tab and watch **Publish to GitHub Pages**. When it shows a
+   green tick (a minute or two), the site is live at the address above.
+
+From then on, every push to `main` republishes the site by itself. The steps GitHub follows are
+in `.github/workflows/github-pages.yml`. If you rename the repository, also change
+`repositoryName` in `next.config.ts`, or the site's links will break.
+
+If step 4 shows a red cross because you pushed before doing steps 1 and 2, open the failed run
+in the Actions tab and click **Re-run all jobs**.
+
+## Publishing on Vercel (alternative)
 
 1. Commit and push this folder with GitHub Desktop.
 2. Sign in at <https://vercel.com>, choose **Add New → Project**, and import this repository.
